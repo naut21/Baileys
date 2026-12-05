@@ -117702,6 +117702,7 @@ export const proto = $root.proto = (() => {
         MsgOpaqueData.prototype.sharableEventInviteCoverImageHandle = null;
         MsgOpaqueData.prototype.sharableEventInviteLastUpdatedTsUsec = null;
         MsgOpaqueData.prototype.reportingTokenContentInfo = null;
+        MsgOpaqueData.prototype.pollShuffleOptions = null;
 
         let $oneOfFields;
 
@@ -118020,6 +118021,11 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        Object.defineProperty(MsgOpaqueData.prototype, "_pollShuffleOptions", {
+            get: $util.oneOfGetter($oneOfFields = ["pollShuffleOptions"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         MsgOpaqueData.create = function create(properties) {
             return new MsgOpaqueData(properties);
         };
@@ -118161,6 +118167,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(544).int64(m.sharableEventInviteLastUpdatedTsUsec);
             if (m.reportingTokenContentInfo != null && Object.hasOwnProperty.call(m, "reportingTokenContentInfo"))
                 $root.proto.MsgOpaqueData.ReportingTokenContentInfo.encode(m.reportingTokenContentInfo, w.uint32(554).fork(), q + 1).ldelim();
+            if (m.pollShuffleOptions != null && Object.hasOwnProperty.call(m, "pollShuffleOptions"))
+                w.uint32(560).bool(m.pollShuffleOptions);
             return w;
         };
 
@@ -118443,6 +118451,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 69: {
                         m.reportingTokenContentInfo = $root.proto.MsgOpaqueData.ReportingTokenContentInfo.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 70: {
+                        m.pollShuffleOptions = r.bool();
                         break;
                     }
                 default:
@@ -118782,6 +118794,9 @@ export const proto = $root.proto = (() => {
                 if (!$util.isObject(d.reportingTokenContentInfo))
                     throw TypeError(".proto.MsgOpaqueData.reportingTokenContentInfo: object expected");
                 m.reportingTokenContentInfo = $root.proto.MsgOpaqueData.ReportingTokenContentInfo.fromObject(d.reportingTokenContentInfo, n + 1);
+            }
+            if (d.pollShuffleOptions != null) {
+                m.pollShuffleOptions = Boolean(d.pollShuffleOptions);
             }
             return m;
         };
@@ -119152,6 +119167,11 @@ export const proto = $root.proto = (() => {
                 d.reportingTokenContentInfo = $root.proto.MsgOpaqueData.ReportingTokenContentInfo.toObject(m.reportingTokenContentInfo, o, q + 1);
                 if (o.oneofs)
                     d._reportingTokenContentInfo = "reportingTokenContentInfo";
+            }
+            if (m.pollShuffleOptions != null && Object.hasOwnProperty.call(m, "pollShuffleOptions")) {
+                d.pollShuffleOptions = m.pollShuffleOptions;
+                if (o.oneofs)
+                    d._pollShuffleOptions = "pollShuffleOptions";
             }
             return d;
         };
@@ -120330,6 +120350,7 @@ export const proto = $root.proto = (() => {
             PollOption.prototype.addOptionMsgKey = null;
             PollOption.prototype.localId = null;
             PollOption.prototype.addOptionMsgT = null;
+            PollOption.prototype.authoredIndex = null;
 
             let $oneOfFields;
 
@@ -120358,6 +120379,11 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            Object.defineProperty(PollOption.prototype, "_authoredIndex", {
+                get: $util.oneOfGetter($oneOfFields = ["authoredIndex"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             PollOption.create = function create(properties) {
                 return new PollOption(properties);
             };
@@ -120379,6 +120405,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(32).uint32(m.localId);
                 if (m.addOptionMsgT != null && Object.hasOwnProperty.call(m, "addOptionMsgT"))
                     w.uint32(40).uint32(m.addOptionMsgT);
+                if (m.authoredIndex != null && Object.hasOwnProperty.call(m, "authoredIndex"))
+                    w.uint32(48).uint32(m.authoredIndex);
                 return w;
             };
 
@@ -120425,6 +120453,10 @@ export const proto = $root.proto = (() => {
                             m.addOptionMsgT = r.uint32();
                             break;
                         }
+                    case 6: {
+                            m.authoredIndex = r.uint32();
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -120463,6 +120495,9 @@ export const proto = $root.proto = (() => {
                 if (d.addOptionMsgT != null) {
                     m.addOptionMsgT = d.addOptionMsgT >>> 0;
                 }
+                if (d.authoredIndex != null) {
+                    m.authoredIndex = d.authoredIndex >>> 0;
+                }
                 return m;
             };
 
@@ -120498,6 +120533,11 @@ export const proto = $root.proto = (() => {
                     d.addOptionMsgT = m.addOptionMsgT;
                     if (o.oneofs)
                         d._addOptionMsgT = "addOptionMsgT";
+                }
+                if (m.authoredIndex != null && Object.hasOwnProperty.call(m, "authoredIndex")) {
+                    d.authoredIndex = m.authoredIndex;
+                    if (o.oneofs)
+                        d._authoredIndex = "authoredIndex";
                 }
                 return d;
             };
