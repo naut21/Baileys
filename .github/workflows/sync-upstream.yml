@@ -1,0 +1,69 @@
+name: Sync Upstream Baileys
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream-baileys
+  cancel-in-progress: false
+
+jobs:
+  sync-upstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout mod repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+
+      - name: Enable Corepack (pnpm)
+        run: corepack enable
+
+      - name: Clone official WhiskeySockets/Baileys
+        run: git clone --depth 1 https://github.com/WhiskeySockets/Baileys.git /tmp/upstream-baileys
+
+      - name: Build official Baileys
+        working-directory: /tmp/upstream-baileys
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --filter baileys exec tsc -P tsconfig.build.json --noCheck
+          pnpm --filter baileys exec tsc-esm-fix --tsconfig=tsconfig.build.json --ext=.js
+          echo "UPSTREAM_SHA=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+
+      - name: Sync non-modded files from upstream
+        run: node .github/scripts/sync-upstream.mjs /tmp/upstream-baileys
+
+      - name: Validate mod
+        run: |
+          npm install --omit=dev --no-package-lock
+          npm run lint
+          npm test
+          node --input-type=module -e "import makeWASocket, { initAuthCreds, makeCacheableSignalKeyStore } from './lib/index.js'; const pino = (await import('pino')).default; const logger = pino({ level: 'silent' }); const sock = makeWASocket({ auth: { creds: initAuthCreds(), keys: makeCacheableSignalKeyStore({}, logger) }, autoConnect: false, logger }); if (typeof sock.newsletterSendPollVote !== 'function' || typeof sock.groupMetadata !== 'function') throw new Error('Missing mod socket methods'); sock.destroy();"
+
+      - name: Commit and push synced changes
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add lib/ package.json
+          if git diff --cached --quiet; then
+            echo "Already up to date with upstream (${UPSTREAM_SHA})."
+            exit 0
+          fi
+          git commit -m "Changes of OFC baileys ready (${UPSTREAM_SHA})"
+          git pull --rebase origin "$DEFAULT_BRANCH"
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
