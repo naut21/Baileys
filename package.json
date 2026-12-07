@@ -35,10 +35,8 @@
     "long": "^5.2.3",
     "lru-cache": "^11.1.0",
     "music-metadata": "^11.16.0",
-    "p-queue": "^9.0.0",
     "pino": "^9.6",
-    "protobufjs": "^7.6.5",
-    "protococktail": "^1.1029496320.1",
+    "protococktail": "^2.1029496320.0",
     "@whiskeysockets/baileys-core": "^0.6.0",
     "libsignal": "^7.0.0",
     "ws": "^8.21.0"
