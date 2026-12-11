@@ -147770,7 +147770,7 @@ export const proto = $root.proto = (() => {
                 case 0:
                     m.preference = 0;
                     break;
-                case "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC":
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_NONE":
                 case 1:
                     m.preference = 1;
                     break;
@@ -147816,7 +147816,7 @@ export const proto = $root.proto = (() => {
             BusinessFolderChatPreferenceAction.BusinessFolderChatPreference = (function() {
                 const valuesById = {}, values = Object.create(valuesById);
                 values[valuesById[0] = "BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN"] = 0;
-                values[valuesById[1] = "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC"] = 1;
+                values[valuesById[1] = "BUSINESS_FOLDER_CHAT_PREFERENCE_NONE"] = 1;
                 values[valuesById[2] = "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX"] = 2;
                 values[valuesById[3] = "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS"] = 3;
                 return values;
@@ -173328,6 +173328,7 @@ export const proto = $root.proto = (() => {
         UserDataAccessProvisioningRequest.prototype.userJid = null;
         UserDataAccessProvisioningRequest.prototype.labyrinthReadBundle = null;
         UserDataAccessProvisioningRequest.prototype.userRootKey = null;
+        UserDataAccessProvisioningRequest.prototype.identityToken = null;
 
         let $oneOfFields;
 
@@ -173343,6 +173344,11 @@ export const proto = $root.proto = (() => {
 
         Object.defineProperty(UserDataAccessProvisioningRequest.prototype, "_userRootKey", {
             get: $util.oneOfGetter($oneOfFields = ["userRootKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        Object.defineProperty(UserDataAccessProvisioningRequest.prototype, "_identityToken", {
+            get: $util.oneOfGetter($oneOfFields = ["identityToken"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -173363,6 +173369,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.TEELabyrinthReadBundle.encode(m.labyrinthReadBundle, w.uint32(18).fork(), q + 1).ldelim();
             if (m.userRootKey != null && Object.hasOwnProperty.call(m, "userRootKey"))
                 w.uint32(26).bytes(m.userRootKey);
+            if (m.identityToken != null && Object.hasOwnProperty.call(m, "identityToken"))
+                $root.proto.IdentityToken.encode(m.identityToken, w.uint32(34).fork(), q + 1).ldelim();
             return w;
         };
 
@@ -173399,6 +173407,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 3: {
                         m.userRootKey = r.bytes();
+                        break;
+                    }
+                case 4: {
+                        m.identityToken = $root.proto.IdentityToken.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 default:
@@ -173438,6 +173450,11 @@ export const proto = $root.proto = (() => {
                 else if (d.userRootKey.length >= 0)
                     m.userRootKey = d.userRootKey;
             }
+            if (d.identityToken != null) {
+                if (!$util.isObject(d.identityToken))
+                    throw TypeError(".proto.UserDataAccessProvisioningRequest.identityToken: object expected");
+                m.identityToken = $root.proto.IdentityToken.fromObject(d.identityToken, n + 1);
+            }
             return m;
         };
 
@@ -173463,6 +173480,11 @@ export const proto = $root.proto = (() => {
                 d.userRootKey = o.bytes === String ? $util.base64.encode(m.userRootKey, 0, m.userRootKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.userRootKey) : m.userRootKey;
                 if (o.oneofs)
                     d._userRootKey = "userRootKey";
+            }
+            if (m.identityToken != null && Object.hasOwnProperty.call(m, "identityToken")) {
+                d.identityToken = $root.proto.IdentityToken.toObject(m.identityToken, o, q + 1);
+                if (o.oneofs)
+                    d._identityToken = "identityToken";
             }
             return d;
         };
